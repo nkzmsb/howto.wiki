@@ -109,13 +109,14 @@ logging.debug("@module2.f2() : debug log!!")
 例えば、先の例でmain.pyはmodule1とmodule2を呼び出していましたが、module2のデバッグをしたい場合、
 module1はそのままでよくて（INFOでログしたい）、module2のみDEBUGでログしたいということになります。
 さらに、ここでは扱いませんが、同じINFOレベルでも、あるモジュールでは情報を画面出力したかったり、また別のモジュールではファイル保存したかったりという場合もあるでしょう。   
-そういった願いを叶えるために、loggingパッケージにはLoggerというクラスが準備されています。
+そういった願いを叶えるために、loggingパッケージにはLoggerというクラスが準備されています。   
 _もう少し詳しく言うと、loggignパッケージを呼び出した時点でLoggerクラスをほぼそのまま継承したRootLoggerというクラスのインスタンスが作成されて、basicConfigというのは、そのRootLoggerインスタンスの設定をいじっているわけです。_
 
 結局、ロギングとはLoggerインスタンスを使って行うもので、Loggerインスタンスは必要に応じて自由に作ることができます。これにより用途に応じた、例えばモジュール毎のLoggerインスタンスを作ることで自由度の高いロギングが簡単に可能になるのです。   
 例えるなら、プログラムというフィールドには監視員(Loggerインスタンス)達が配置されていて、各監視員には注目すべきイベントとイベント発生時のアクションが割り当てられているというわけです。誰がアクションしたかでフィールドのどの部分のログなのかがわかります。差し詰めRootLoggerは、loggerがimportされた場合に勝手に呼ばれる一人目の監視員といったとこでしょう。loggerがimportされる時点でロギングしたいのは間違いないので、監視員が勝手に呼ばれるのは親切ではありますが、その監視員になんでもかんでも押し付けると、わけわからないことになる...というのが前節の例です。   
 それではLoggerクラスを用いたロギングをしてみましょう。
 [use_logger_class.py](https://github.com/nkzmsb/howto/blob/master/log/use_logger_class.py)を実行してください。 
+
 ```python:use_logger_class.py
 import logging
 
@@ -126,6 +127,7 @@ logger=logging.getLogger('Mr_new_Logger') # Mr_new_Loggerという名前のLogge
 logger.setLevel(logging.DEBUG) # Mr_new_LoggerはDEBUGレベル以上をログします。
 logger.info("logger info!!") # infoレベルのイベントを検知したメッセージを作成。
 ```
+
 コードを見てみると、logging.getLogger('Mr_new_Logger')でMr_new_Loggerと名付けられたロガー（インスタンス名はlogger）が準備されたことがわかります。
 そして彼が担当するイベントが発生したときに、   
 **\>>> INFO:Mr_new_Logger:logger info!!**   
@@ -135,4 +137,15 @@ logger.info("logger info!!") # infoレベルのイベントを検知したメッ
 追加情報として、以下の３点を補足します。
 - コードを見てわかる通り、setLevelメソッドで各ロガーインスタンスごとにログレベルを設定できます。
 - ここではロガー名を'Mr_new_Logger'としましたが、__name__とする（この例は次節で確認します）のが"良い習慣"とされています。私もロガー名は__name__としたほうがいいと思います。一番大きな理由はlog2で扱うのですが、そもそも１モジュール１ロガーくらいの節度を持った使い方がよくて、それであれば__name__でよいと納得していてもいいと思います。
-- RootLoggerを用いていないにもかかわらず、logging.basicConfig()を用いないとロギングされません。この謎もlog2で解決します。
+- RootLoggerを用いていない(つもり)にもかかわらず、logging.basicConfig()を用いないとロギングされません。この謎もlog2で解決します。
+
+## Logはここから
+というわけで、先ほどのどこでログが発生したか分かりにくかったコードを改善してみましょう。   
+[setting.py](https://github.com/nkzmsb/howto/blob/master/log/setting.py)のsetting()内のset_dic["MODE"]を"FromHere"に設定して、
+[main.py](https://github.com/nkzmsb/howto/blob/master/log/main.py)を実行してください。   
+やることはモジュール毎にロガーを設定してあげるということです。getLoggerの引数には、pythonの"良い習慣"に倣って、__name__を設定します。
+```python:molule1.py
+import logging
+logger=logging.getLogger(__name__) # 推奨されるloggerの作り方
+logger.setLevel(logging.DEBUG) # loggerのレベルを設定
+```
