@@ -128,7 +128,7 @@ logger.info("logger info!!") # infoレベルのイベントを検知したメッ
 ```
 コードを見てみると、logging.getLogger('Mr_new_Logger')でMr_new_Loggerと名付けられたロガー（インスタンス名はlogger）が準備されたことがわかります。
 そして彼が担当するイベントが発生したときに、   
-**\>>> INFO:Mr_new_Logger:logger info!!   **
+**\>>> INFO:Mr_new_Logger:logger info!!**   
 とログします。これまでの例では"root"と表示があった部分が"Mr_new_Logger"というようにロガーの名前になっていることがわかります。   
 これで前節の、どこからLogが発生するのか？という問題の解決することができました。つまりLoggerに個別の名前を付けることで、どのLoggerがイベントを感知したのかがわかるので、
 そのLoggerが監視しているイベントをたどれば、結果的にどこからLogが発生したのかわかるというわけです。   
