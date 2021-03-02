@@ -116,7 +116,7 @@ _もう少し詳しく言うと、loggignパッケージを呼び出した時点
 例えるなら、プログラムというフィールドには監視員(Loggerインスタンス)達が配置されていて、各監視員には注目すべきイベントとイベント発生時のアクションが割り当てられているというわけです。誰がアクションしたかでフィールドのどの部分のログなのかがわかります。差し詰めRootLoggerは、loggerがimportされた場合に勝手に呼ばれる一人目の監視員といったとこでしょう。loggerがimportされる時点でロギングしたいのは間違いないので、監視員が勝手に呼ばれるのは親切ではありますが、その監視員になんでもかんでも押し付けると、わけわからないことになる...というのが前節の例です。   
 それではLoggerクラスを用いたロギングをしてみましょう。
 [use_logger_class.py](https://github.com/nkzmsb/howto/blob/master/log/use_logger_class.py)を実行してください。 
-`python:use_logger_class.py
+```python:use_logger_class.py
 import logging
 
 # これは現時点ではおまじない -> 解説後述予定
@@ -125,7 +125,7 @@ logging.basicConfig(level=logging.INFO)
 logger=logging.getLogger('Mr_new_Logger') # Mr_new_Loggerという名前のLoggerクラスインスタンスをget
 logger.setLevel(logging.DEBUG) # Mr_new_LoggerはDEBUGレベル以上をログします。
 logger.info("logger info!!") # infoレベルのイベントを検知したメッセージを作成。
-`
+```
 コードを見てみると、logging.getLogger('Mr_new_Logger')でMr_new_Loggerと名付けられたロガー（インスタンス名はlogger）が準備されたことがわかります。
 そして彼が担当するイベントが発生したときに、   
 **\>>> INFO:Mr_new_Logger:logger info!!   **
