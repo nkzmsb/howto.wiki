@@ -143,9 +143,18 @@ logger.info("logger info!!") # infoレベルのイベントを検知したメッ
 というわけで、先ほどのどこでログが発生したか分かりにくかったコードを改善してみましょう。   
 [setting.py](https://github.com/nkzmsb/howto/blob/master/log/setting.py)のsetting()内のset_dic["MODE"]を"FromHere"に設定して、
 [main.py](https://github.com/nkzmsb/howto/blob/master/log/main.py)を実行してください。   
-やることはモジュール毎にロガーを設定してあげるということです。getLoggerの引数には、pythonの"良い習慣"に倣って、__name__を設定します。
+やることは以下のように、モジュール毎にロガーを設定してあげるということです。getLoggerの引数には、pythonの"良い習慣"に倣って、__name__を設定します。
 ```python:molule1.py
 import logging
 logger=logging.getLogger(__name__) # 推奨されるloggerの作り方
 logger.setLevel(logging.DEBUG) # loggerのレベルを設定
 ```
+実行結果は、
+**\>>> INFO:module2:debug log!!**   
+となり、前回まではすべてのログをRootLoggerで行っていたので"root"となっていた部分が、
+各モジュール毎にロガー名に__name__を設定したLoggerを用いることで、"module2"となって、ログイベントがmodule2で発生していることがわかります。
+
+## ロギングの基本
+結論としては、「モジュール毎にロガー名を__name__としたロガーを設定しておきなさいよ」ということです。
+これによって、本章で出てきた「ログイベントの発生個所をわかりやすくしたい」とか「モジュール毎に違うログレベルを設定したい」とかいう
+要望が叶うわけです。
