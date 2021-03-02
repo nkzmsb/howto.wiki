@@ -12,7 +12,7 @@
 例えば、
 '''python
 DEBUG = True
-...
+
 if DEBUG:
 	print("the value is {}".format(val))
 '''
