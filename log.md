@@ -149,7 +149,7 @@ import logging
 logger=logging.getLogger(__name__) # 推奨されるloggerの作り方
 logger.setLevel(logging.DEBUG) # loggerのレベルを設定
 ```
-実行結果は、
+実行結果は、   
 **\>>> INFO:module2:debug log!!**   
 となり、前回まではすべてのログをRootLoggerで行っていたので"root"となっていた部分が、
 各モジュール毎にロガー名に__name__を設定したLoggerを用いることで、"module2"となって、ログイベントがmodule2で発生していることがわかります。
