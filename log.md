@@ -92,7 +92,7 @@ for i in range(5): # 適当な繰り返しの処理を再現
 [setting.py](https://github.com/nkzmsb/howto/blob/master/log/setting.py)のsetting()内のset_dic["MODE"]を"WhereFrom"に設定して、
 [main.py](https://github.com/nkzmsb/howto/blob/master/log/main.py)を実行してください。   
 main.pyからmodule1,2のf1,f2を呼び出して実行しているのですが、以下のようなログが発生します。   
->>> INFO:root:debug log!!
+\>>> INFO:root:debug log!!
 果たしてどこから発生したのでしょうか？   
 もちろん、これはテストコードなので追っていけば簡単にどこがログの発生源なのかわかります。
 しかし、ログ発生イベント条件がもっと複雑だったら？もっと多くのモジュールが使われていたら？？
