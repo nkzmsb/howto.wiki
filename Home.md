@@ -1,13 +1,7 @@
-# Overview
-## What is the purpose?
-* As my memorandum : 自分の備忘録として
-* Giving back to the community : 助けてもらったコミュニティのために
-* Sharing with my friends and colleagues : 知り合いとの共有
-* To improve my skills : スキルアップのために
-
-## Contents
-* about log
-* about test
+# Contents
+* log
+* (log2)
+* (about pytest)
 
 # Reference
 それぞれのページに参照を記載しますが、全体を通してのリファレンスを以下に示します。
