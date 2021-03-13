@@ -1,3 +1,4 @@
+[folder](https://github.com/nkzmsb/howto/tree/master/log)
 # Introduction
 ## 目的
 この記事の目的は、pythonを少しかじった程度の人が、標準ライブラリとして提供されているloggingモジュールを使って「なんとなくロギングできるようになる」ことです。
