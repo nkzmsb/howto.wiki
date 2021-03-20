@@ -232,14 +232,21 @@ logger.info("info!!")
 以上がloggingに関する大まかな仕組みと使い方の説明です。
 最後に少し、情報を追加して"NotBadExample"とします。
 ## RotatingFileHandler
-ファイルにログしていくときに、ログファイルが永遠に肥大化していくのは困ります。そんな時に使うのがRotatingFileHandler。
-とても優れものです。FileHandlerの設定に少し加えるだけで、自動的に古い情報を破棄してくれます。
+ファイルにログしていくときに、ログファイルが永遠に肥大化していくのは困ります。そんな時に使うのがRotatingFileHandler。  
+とても優れものです。FileHandlerの設定に少し加えるだけで、自動的に古い情報を破棄してくれます。  
 logging.handlersモジュールをインポートする必要がある点に注意が必要ですが、使い方はFileHandlerの設定に加えて、
 ファイル１つ当たりの上限サイズを決定するmaxBytesと、古いログファイルをいくつ残すかを設定するbackupCoutの設定を行うだけです。
-maxBytesの設定ですが、とりあえず1文字1byteくらいの目安で考えておけばいいと思います。私の場合はlog一つ当たり100byte前後です。
+maxBytesの設定ですが、とりあえず1文字1byteくらいの目安で考えておけばいいと思います。私の場合はlog一つ当たり数百byteです。
 backupCountの数だけファイルが次々にできていくのですが、filename=aaa.logとした場合、最新の（あるいはlogを追加中の）ファイル名にその名前が使用されます。
 古いファイルは新しいものから順に、aaa.log.1, aaa.log.2, ...みたいな感じで命名されることになります。
 なんか拡張子が変わってしまっているみたいで少し気持ちが悪いですが、そのあたりはご愛嬌ということで。
+```python
+handler = logging.handlers.RotatingFileHandler(filename="log/logfiles/mod2.log"
+                                               , mode="a" # Logを追加していく
+                                               , maxBytes=1000 # ファイル1つあたりの上限サイズ(byte)
+                                               , backupCount=3 # 古いログファイルをいくつまで残すか
+                                               )
+```
 
 ## ログメッセージの書き方
 イベント発生時のlogger.info()の引数に渡すログメッセージについてです。まず、当然ですが、フォーマッタで埋め込める情報はフォーマッタで入れてしまったほうがいいです。
