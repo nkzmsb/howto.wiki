@@ -1,6 +1,6 @@
 # Contents
-* log
-* (log2)
+* log : Basic
+* log2 : より高度なロギング
 * (about pytest)
 
 # Reference
