@@ -1,7 +1,7 @@
 # Contents
 * log : Basic
 * log2 : より高度なロギング
-* (about pytest)
+* [matplotlib](https://github.com/nkzmsb/howto/blob/master/matplotlib/matplotlib.ipynb)
 
 # Reference
 それぞれのページに参照を記載しますが、全体を通してのリファレンスを以下に示します。
